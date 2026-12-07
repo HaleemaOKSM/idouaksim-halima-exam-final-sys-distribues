@@ -1,1 +1,122 @@
-<p>beneficiaries works!</p>
+<div class="container mt-4">
+
+  <h2>Gestion des bénéficiaires</h2>
+
+  <div class="card shadow-sm mt-3 mb-4">
+
+    <div class="card-header bg-primary text-white">
+      {{ editingId ? 'Modifier' : 'Ajouter' }}
+      un bénéficiaire
+    </div>
+
+    <div class="card-body">
+
+      <form (ngSubmit)="save()">
+
+        <div class="row">
+
+          <div class="col-md-6 mb-3">
+            <label>Prénom</label>
+            <input class="form-control"
+                   name="firstName"
+                   [(ngModel)]="beneficiary.firstName">
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label>Nom</label>
+            <input class="form-control"
+                   name="lastName"
+                   [(ngModel)]="beneficiary.lastName"
+                   required>
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label>RIB</label>
+            <input class="form-control"
+                   name="rib"
+                   [(ngModel)]="beneficiary.rib"
+                   maxlength="24"
+                   required>
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label>Type</label>
+
+            <select class="form-select"
+                    name="type"
+                    [(ngModel)]="beneficiary.type">
+
+              <option value="PHYSIQUE">Physique</option>
+              <option value="MORALE">Morale</option>
+
+            </select>
+          </div>
+
+        </div>
+
+        <button class="btn btn-primary" type="submit">
+          Enregistrer
+        </button>
+
+        <button class="btn btn-secondary ms-2"
+                type="button"
+                (click)="reset()">
+          Annuler
+        </button>
+
+      </form>
+
+    </div>
+  </div>
+
+  <div class="card shadow-sm">
+
+    <div class="card-header">
+      Liste des bénéficiaires
+    </div>
+
+    <div class="table-responsive">
+
+      <table class="table table-striped mb-0">
+
+        <thead>
+        <tr>
+          <th>Prénom</th>
+          <th>Nom</th>
+          <th>RIB</th>
+          <th>Type</th>
+          <th>Actions</th>
+        </tr>
+        </thead>
+
+        <tbody>
+
+        <tr *ngFor="let b of beneficiaries">
+
+          <td>{{ b.firstName }}</td>
+          <td>{{ b.lastName }}</td>
+          <td>{{ b.rib }}</td>
+          <td>{{ b.type }}</td>
+
+          <td>
+            <button class="btn btn-warning btn-sm"
+                    (click)="edit(b)">
+              Modifier
+            </button>
+
+            <button class="btn btn-danger btn-sm ms-2"
+                    (click)="delete(b.id)">
+              Supprimer
+            </button>
+          </td>
+
+        </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+  </div>
+
+</div>
