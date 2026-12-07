@@ -1,0 +1,66 @@
+services:
+
+  axonserver:
+    image: axoniq/axonserver:2024.1.0
+    container_name: banking-axonserver
+    hostname: banking-axonserver
+
+    environment:
+      AXONIQ_AXONSERVER_STANDALONE: "true"
+
+    ports:
+      - "8024:8024"
+      - "8124:8124"
+
+    volumes:
+      - banking_axon_data:/axonserver/data
+      - banking_axon_events:/axonserver/events
+      - banking_axon_config:/axonserver/config
+
+    networks:
+      - banking-net
+
+  postgres:
+    image: postgres:16
+    container_name: banking-postgres
+
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: "1234"
+      POSTGRES_DB: postgres
+
+    ports:
+      - "5432:5432"
+
+    volumes:
+      - banking_postgres_data:/var/lib/postgresql/data
+
+    networks:
+      - banking-net
+
+  pgadmin:
+    image: dpage/pgadmin4
+    container_name: banking-pgadmin
+
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@admin.com
+      PGADMIN_DEFAULT_PASSWORD: "1234"
+
+    ports:
+      - "8088:80"
+
+    depends_on:
+      - postgres
+
+    networks:
+      - banking-net
+
+volumes:
+  banking_axon_data:
+  banking_axon_events:
+  banking_axon_config:
+  banking_postgres_data:
+
+networks:
+  banking-net:
+    driver: bridge
