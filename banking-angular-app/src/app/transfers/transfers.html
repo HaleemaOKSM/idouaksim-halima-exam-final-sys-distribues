@@ -1,1 +1,163 @@
-<p>transfers works!</p>
+<div class="container mt-4">
+
+  <h2>Gestion des virements</h2>
+
+  <div class="card shadow-sm mt-3 mb-4">
+
+    <div class="card-header bg-primary text-white">
+      Nouveau virement
+    </div>
+
+    <div class="card-body">
+
+      <form (ngSubmit)="addTransfer()">
+
+        <div class="row">
+
+          <div class="col-md-6 mb-3">
+            <label>Bénéficiaire</label>
+
+            <select class="form-select"
+                    name="beneficiaryId"
+                    [(ngModel)]="transfer.beneficiaryId"
+                    required>
+
+              <option value="">Sélectionner</option>
+
+              <option *ngFor="let b of beneficiaries"
+                      [value]="b.id">
+                {{ b.firstName }} {{ b.lastName }}
+              </option>
+
+            </select>
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label>RIB du compte débité</label>
+
+            <input class="form-control"
+                   name="sourceRib"
+                   [(ngModel)]="transfer.sourceRib"
+                   required>
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label>Montant (DH)</label>
+
+            <input type="number"
+                   class="form-control"
+                   name="amount"
+                   step="0.01"
+                   [(ngModel)]="transfer.amount"
+                   required>
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label>Type</label>
+
+            <select class="form-select"
+                    name="type"
+                    [(ngModel)]="transfer.type">
+
+              <option value="NORMAL">Normal</option>
+              <option value="INSTANTANE">Instantané</option>
+
+            </select>
+          </div>
+
+          <div class="col-12 mb-3">
+            <label>Description</label>
+
+            <input class="form-control"
+                   name="description"
+                   [(ngModel)]="transfer.description">
+          </div>
+
+        </div>
+
+        <button class="btn btn-primary" type="submit">
+          Créer le virement
+        </button>
+
+      </form>
+
+    </div>
+  </div>
+
+  <div class="card shadow-sm">
+
+    <div class="card-header">
+      Liste des virements
+    </div>
+
+    <div class="table-responsive">
+
+      <table class="table table-striped align-middle">
+
+        <thead>
+        <tr>
+          <th>Bénéficiaire</th>
+          <th>Montant</th>
+          <th>Type</th>
+          <th>Date</th>
+          <th>État</th>
+          <th>Actions</th>
+        </tr>
+        </thead>
+
+        <tbody>
+
+        <tr *ngFor="let t of transfers">
+
+          <td>{{ beneficiaryName(t.beneficiaryId) }}</td>
+          <td>{{ t.amount }} DH</td>
+          <td>{{ t.type }}</td>
+          <td>{{ t.date | date:'dd/MM/yyyy HH:mm' }}</td>
+
+          <td>
+              <span class="badge"
+                    [ngClass]="{
+                      'bg-warning text-dark': t.status === 'PENDING',
+                      'bg-success': t.status === 'EXECUTED',
+                      'bg-danger': t.status === 'REJECTED',
+                      'bg-secondary': t.status === 'CANCELED'
+                    }">
+
+                {{ t.status }}
+
+              </span>
+          </td>
+
+          <td>
+
+            <div *ngIf="t.status === 'PENDING'">
+
+              <button class="btn btn-success btn-sm"
+                      (click)="updateStatus(t.id, 'EXECUTED')">
+                Exécuter
+              </button>
+
+              <button class="btn btn-danger btn-sm ms-1"
+                      (click)="updateStatus(t.id, 'REJECTED')">
+                Rejeter
+              </button>
+
+              <button class="btn btn-secondary btn-sm ms-1"
+                      (click)="updateStatus(t.id, 'CANCELED')">
+                Annuler
+              </button>
+
+            </div>
+
+          </td>
+
+        </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+  </div>
+
+</div>
