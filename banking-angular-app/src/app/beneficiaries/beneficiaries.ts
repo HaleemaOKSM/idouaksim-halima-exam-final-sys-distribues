@@ -22,7 +22,7 @@ export class Beneficiaries implements OnInit {
 
   editingId: string | null = null;
 
-  constructor(private service: BankingService) {}
+  constructor(private service: Banking) {}
 
   ngOnInit() {
     this.loadBeneficiaries();
