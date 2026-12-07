@@ -42,7 +42,7 @@ public class EbankAIAgent {
                         a.param(ChatMemory.CONVERSATION_ID, "default")
                 )
 
-                .defaultTools(tools)
+                .defaultToolCallbacks(tools.getToolCallbacks())
 
                 .build();
     }

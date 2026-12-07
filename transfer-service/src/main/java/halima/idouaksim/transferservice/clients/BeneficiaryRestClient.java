@@ -6,8 +6,7 @@ import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.*;
 
 @FeignClient(
-        name = "beneficiary-service",
-        url = "${beneficiary.service.url}"
+        name = "beneficiary-service"
 )
 public interface BeneficiaryRestClient {
 
