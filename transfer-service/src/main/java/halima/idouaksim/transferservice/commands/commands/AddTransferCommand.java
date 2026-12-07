@@ -1,7 +1,6 @@
 package halima.idouaksim.transferservice.commands.commands;
 
 import halima.idouaksim.transferservice.enums.TransferType;
-
 import org.axonframework.modelling.command.TargetAggregateIdentifier;
 
 import java.math.BigDecimal;
